@@ -3,11 +3,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { closeCountry, toggleFavorite } from '../store/actions';
 import { formatNumber } from '../utils/format';
 
-/**
- * Uses the native <dialog> element with showModal(), which gives us for free:
- * a real focus trap, Escape to close, inert background, and focus returning to the
- * button that opened it. Much more robust than a hand-rolled div with role="dialog".
- */
 export default function CountryModal({ country }) {
   const dispatch = useDispatch();
   const dialogRef = useRef(null);
@@ -24,7 +19,6 @@ export default function CountryModal({ country }) {
     };
   }, []);
 
-  // Clicking the backdrop (the <dialog> element itself, outside the inner panel) closes it.
   const handleBackdropClick = (event) => {
     if (event.target === dialogRef.current) close();
   };

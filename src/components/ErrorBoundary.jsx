@@ -1,10 +1,6 @@
 import { Component } from 'react';
 import ErrorMessage from './ErrorMessage';
 
-/**
- * Catches render-time errors (and failed lazy-chunk loads) in its subtree,
- * so one broken component never blanks the whole page.
- */
 export default class ErrorBoundary extends Component {
   state = { error: null };
 
@@ -13,7 +9,6 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // In production, send this to your error tracker (Sentry, Datadog...).
     console.error('ErrorBoundary caught:', error, info.componentStack);
   }
 

@@ -18,8 +18,6 @@ function Toolbar({ disabled }) {
   const sort = useSelector(selectSort);
   const onlySaved = useSelector(selectOnlySaved);
   const savedCount = useSelector(selectSavedCount);
-
-  // Local state keeps typing instant; Redux (and the expensive filtering) updates 250ms after the last keystroke.
   const [value, setValue] = useState(query);
   const debounced = useDebounce(value, 250);
   const queryRef = useRef(query);
@@ -30,7 +28,6 @@ function Toolbar({ disabled }) {
     if (next !== queryRef.current) dispatch(setQuery(next));
   }, [debounced, dispatch]);
 
-  // When filters are reset from elsewhere, clear the visible input too.
   useEffect(() => {
     if (query === '') setValue('');
   }, [query]);

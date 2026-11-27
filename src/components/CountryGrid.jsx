@@ -46,7 +46,6 @@ export default function CountryGrid() {
 
   return (
     <>
-      {/* Polite live region: screen readers hear the result count after each filter change. */}
       <p className="summary" role="status">
         Showing {visible.length} of {filtered.length} {filtered.length === 1 ? 'country' : 'countries'}
       </p>

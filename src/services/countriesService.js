@@ -9,11 +9,6 @@ const isValidCache = (data) =>
 let inFlight = null;
 
 /**
- * Plain Redux has no built-in async support, so this is an ordinary function that receives
- * `dispatch` and fires normal action objects around the Axios call:
- *   REQUEST -> (cache hit | Axios call) -> SUCCESS or FAILURE
- * Components call it from an effect or an event handler. No middleware involved.
- *
  * `inFlight` prevents duplicate requests (React StrictMode runs effects twice in development).
  */
 export function loadCountries(dispatch, { force = false } = {}) {

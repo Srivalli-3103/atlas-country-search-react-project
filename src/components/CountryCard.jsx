@@ -15,11 +15,6 @@ function StarIcon({ filled }) {
   );
 }
 
-/**
- * React.memo: with 250 countries, a card only re-renders when ITS props change.
- * `onOpen` and `onToggle` are stable (useCallback in the parent) and `country` is a stable
- * reference from the store, so saving one country re-renders exactly one card.
- */
 function CountryCard({ country, isSaved, onOpen, onToggle }) {
   const { id, name, flag, capital, population, region } = country;
 

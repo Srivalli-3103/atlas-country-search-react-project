@@ -6,7 +6,6 @@ const normalizeRegion = (region) => {
   return /antarctic|polar/i.test(region) ? 'Polar' : region;
 };
 
-/** Map the raw API shape to the flat, defensive shape the UI uses. Every field may be missing. */
 function normalize(c) {
   return {
     id: c.alpha3Code,
@@ -24,7 +23,6 @@ function normalize(c) {
   };
 }
 
-/** The single API call of the app. Accepts an AbortSignal so callers can cancel it. */
 export async function fetchAllCountries(signal) {
   const { data } = await http.get('/countries', { signal });
   if (!Array.isArray(data)) throw new Error('Unexpected response shape');
