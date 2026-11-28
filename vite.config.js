@@ -5,8 +5,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     proxy: {
-      // The browser calls /countries-api/... on our own dev server (same origin, so no CORS),
-      // and Vite forwards it to the countries API on our behalf.
       '/countries-api': {
         target: 'https://countries.dev',
         changeOrigin: true,
