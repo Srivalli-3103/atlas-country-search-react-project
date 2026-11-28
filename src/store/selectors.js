@@ -30,10 +30,7 @@ const comparators = {
   area: (a, b) => b.area - a.area,
 };
 
-/**
- * Memoized: only recomputed when one of its inputs changes,
- * so toggling the theme or opening a modal does not re-filter 250 countries.
- */
+
 export const selectFilteredCountries = createSelector(
   [selectItems, selectQuery, selectRegion, selectSort, selectOnlySaved, selectSavedIdSet],
   (items, query, region, sort, onlySaved, savedSet) => {
