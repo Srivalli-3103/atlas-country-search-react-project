@@ -1,5 +1,3 @@
-// `legacy_createStore` is Redux's own createStore (renamed in Redux 5 only to nudge people toward
-// Redux Toolkit). It is plain Redux: no thunk middleware, no Immer, nothing added.
 import { legacy_createStore as createStore } from 'redux';
 import { loadPreloadedState, persistState, pickPersistedState } from './persistence';
 import rootReducer from './rootReducer';
@@ -9,7 +7,6 @@ const devTools = import.meta.env.DEV ? window.__REDUX_DEVTOOLS_EXTENSION__?.() :
 
 const store = createStore(rootReducer, loadPreloadedState(), devTools);
 
-// Write to sessionStorage only when the persisted slice of state actually changed.
 let lastSnapshot = JSON.stringify(pickPersistedState(store.getState()));
 store.subscribe(() => {
   const picked = pickPersistedState(store.getState());
